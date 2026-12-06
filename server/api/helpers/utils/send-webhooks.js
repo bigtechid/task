@@ -6,6 +6,7 @@
 const { ProxyAgent } = require('undici');
 
 const Webhook = require('../../models/Webhook');
+const notifyDiscord = require('../../../utils/discord-notify');
 
 /**
  * @typedef {Object} Included
@@ -107,6 +108,8 @@ module.exports = {
   },
 
   fn(inputs) {
+    notifyDiscord(inputs.event, inputs.buildData, inputs.buildPrevData, inputs.user);
+
     const webhooks = inputs.webhooks.filter((webhook) => {
       if (!webhook.url) {
         return false;

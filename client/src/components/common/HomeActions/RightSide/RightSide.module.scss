@@ -26,6 +26,18 @@
     }
   }
 
+  .buttonText {
+    font-weight: 500;
+    padding: 8px 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    width: auto;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
   .buttonGroup {
     .button {
       border-radius: 0;

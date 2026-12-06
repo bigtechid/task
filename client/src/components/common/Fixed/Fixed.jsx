@@ -7,6 +7,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 
 import selectors from '../../../selectors';
+import Paths from '../../../constants/Paths';
 import Header from '../Header';
 import Favorites from '../Favorites';
 import HomeActions from '../HomeActions';
@@ -18,12 +19,16 @@ import styles from './Fixed.module.scss';
 const Fixed = React.memo(() => {
   const { projectId } = useSelector(selectors.selectPath);
   const board = useSelector(selectors.selectCurrentBoard);
+  const isWorkload = useSelector((state) => {
+    const pathsMatch = selectors.selectPathsMatch(state);
+    return !!pathsMatch && pathsMatch.pattern.path === Paths.WORKLOAD;
+  });
 
   return (
     <div className={styles.wrapper}>
       <Header />
-      <Favorites />
-      {projectId === undefined && <HomeActions />}
+      {!isWorkload && <Favorites />}
+      {projectId === undefined && !isWorkload && <HomeActions />}
       {projectId && <Project />}
       {board && !board.isFetching && <BoardActions />}
     </div>

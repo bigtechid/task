@@ -6,11 +6,13 @@
 import React, { useCallback } from 'react';
 import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
+import { Link } from 'react-router';
 import { Icon } from 'semantic-ui-react';
 import { usePopup } from '../../../../lib/popup';
 
 import selectors from '../../../../selectors';
 import entryActions from '../../../../entry-actions';
+import Paths from '../../../../constants/Paths';
 import { HomeViews } from '../../../../constants/Enums';
 import { HomeViewIcons, ProjectOrderIcons } from '../../../../constants/Icons';
 import SelectOrderStep from './SelectOrderStep';
@@ -54,6 +56,11 @@ const RightSide = React.memo(() => {
         >
           <Icon fitted name={isHiddenVisible ? 'eye slash' : 'eye'} />
         </button>
+      </div>
+      <div className={styles.action}>
+        <Link to={Paths.WORKLOAD} className={classNames(styles.button, styles.buttonText)}>
+          Workload
+        </Link>
       </div>
       <div className={styles.action}>
         <SelectOrderPopup value={currentOrder} onSelect={handleOrderSelect}>

@@ -13,10 +13,12 @@ import { usePopup } from '../../../lib/popup';
 
 import selectors from '../../../selectors';
 import { BoardViews } from '../../../constants/Enums';
+import Paths from '../../../constants/Paths';
 import Home from '../Home';
 import GhostError from '../GhostError';
 import Board from '../../boards/Board';
 import AddBoardStep from '../../boards/AddBoardStep';
+import Workload from '../../workload/Workload';
 
 import styles from './Static.module.scss';
 
@@ -25,6 +27,10 @@ const Static = React.memo(() => {
   const board = useSelector(selectors.selectCurrentBoard);
   const isFetching = useSelector(selectors.selectIsContentFetching);
   const isFavoritesActive = useSelector(selectors.selectIsFavoritesActiveForCurrentUser);
+  const isWorkload = useSelector((state) => {
+    const pathsMatch = selectors.selectPathsMatch(state);
+    return !!pathsMatch && pathsMatch.pattern.path === Paths.WORKLOAD;
+  });
 
   const canAddBoard = useSelector((state) =>
     selectors.selectIsCurrentUserManagerForCurrentProject(state),
@@ -43,7 +49,10 @@ const Static = React.memo(() => {
   let wrapperClassNames;
   let contentNode;
 
-  if (isFetching) {
+  if (isWorkload) {
+    wrapperClassNames = [styles.wrapperWorkload, styles.wrapperFlex];
+    contentNode = <Workload />;
+  } else if (isFetching) {
     wrapperClassNames = [styles.wrapperLoader];
     contentNode = <Loader active size="huge" />;
   } else if (projectId === undefined) {
